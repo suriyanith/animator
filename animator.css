@@ -1,0 +1,218 @@
+
+/* ── Control panel ───────────────────────────────────────────────────────── */
+
+/* The drawing menu and the sliders, in a bar across the bottom of the
+   animation pane. It floats over the canvas, which is centred in the pane. */
+.controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 10px 14px;
+  background: rgba(16, 16, 31, 0.88);
+  border-top: 1px solid #3a3a5e;
+}
+
+/* One control: its label, the input, and the value it is set to. */
+.control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.control-label {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.control input[type="range"] {
+  width: 110px;
+  accent-color: #89ddff;
+  cursor: pointer;
+}
+/* Wide enough for the longest value, so the bar doesn't shift while dragging. */
+.control-value {
+  min-width: 3.2em;
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.drawing-select {
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.drawing-select:hover { background: #3a3a5e; }
+
+/* ── Errors ──────────────────────────────────────────────────────────────── */
+
+/* Why the code drew nothing, over the empty canvas. */
+.error {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 10;
+  padding: 10px 12px;
+  border: 1px solid #a04a5e;
+  border-radius: 4px;
+  background: rgba(58, 20, 32, 0.94);
+  color: #ffc9d2;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+/* Leave room for the button that brings the code column back. */
+.app.code-hidden .error { left: 56px; }
+
+/* ── The game ────────────────────────────────────────────────────────────── */
+
+/* The play and levels buttons in the control bar. */
+.text-btn {
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-family: monospace;
+  font-size: 12px;
+  cursor: pointer;
+}
+.text-btn:hover { background: #3a3a5e; }
+/* While the game is on, the button that stops it stands out. */
+.text-btn.playing {
+  background: #5c0a1c;
+  border-color: #ff4d6d;
+  color: #ffd9e0;
+}
+
+/* ── Layout ──────────────────────────────────────────────────────────────── */
+
+/* Two panes side by side, filling the window: the code on the left and the
+   drawing on the right. */
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #10101f;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+}
+#app { height: 100%; }
+.app {
+  display: flex;
+  height: 100%;
+}
+
+.code-col {
+  flex: 0 0 42%;
+  min-width: 300px;
+  max-width: 640px;
+  border-right: 1px solid #3a3a5e;
+  overflow: hidden;
+}
+/* Hidden rather than removed, so the editor keeps what was typed in it. */
+.app.code-hidden .code-col { display: none; }
+
+.code-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid #3a3a5e;
+}
+.code-title {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.icon-btn {
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  padding: 3px 9px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.icon-btn:hover { background: #3a3a5e; }
+/* The button that brings the code back, in the corner of the drawing's pane. */
+.reveal-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 11;
+}
+
+/* The list of built-ins under the editor, which scrolls when it is long. */
+.reference {
+  max-height: 45%;
+  overflow: auto;
+  border-top: 1px solid #3a3a5e;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+.reference-summary {
+  color: #8a8aca;
+  cursor: pointer;
+}
+.reference-group-title {
+  margin-top: 10px;
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.reference-row { margin: 6px 0; }
+.reference-sig {
+  display: block;
+  color: #89ddff;
+}
+.reference-desc { color: #b9b9d6; }
+
+/* The drawing's pane: the canvas, as big a square as fits above the controls. */
+.canvas-area {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding-bottom: 52px;
+  container-type: size;
+}
+.canvas {
+  width: min(96cqw, 100cqh - 76px);
+  aspect-ratio: 1;
+  background: #16162a;
+  border: 1px solid #3a3a5e;
+  border-radius: 6px;
+}
